@@ -4,18 +4,18 @@ Used while GitHub Actions is unavailable (v0.15.0 and later). Nothing here uses 
 and pushed first by the normal release procedure (docs/HANDOVER.md); these steps build from that exact tag and never
 move or recreate it.
 
-## Cutting a release: scripts/weirdnet_release.py
+## Cutting a release: scripts/weirdnet-release/run
 
 Bump, changelog, commit, tag and push with the shared [WeirdBrains](https://weirdbrains.com) release script, vendored from
-weirdnet-project-helpers as `scripts/weirdnet_release.py` and configured by `release.toml`, then build from
+weirdnet-project-helpers as `scripts/weirdnet-release/` (run with `scripts/weirdnet-release/run`) and configured by `release.toml`, then build from
 that tag as below. Don't edit the vendored copy: change weirdnet-project-helpers and re-vendor it.
 
-    python3 scripts/weirdnet_release.py "plugin tags and platforms"            # minor bump (default): 1.3.8 -> 1.4.0
-    python3 scripts/weirdnet_release.py --patch "fix the enroll check"         # 1.3.8 -> 1.3.9
-    python3 scripts/weirdnet_release.py --major "2.0"                          # 1.3.8 -> 2.0.0
-    python3 scripts/weirdnet_release.py --dry-run --patch "..."                # print the plan and diffs, change nothing
-    python3 scripts/weirdnet_release.py --no-push "..."                        # commit and tag locally only
-    python3 scripts/weirdnet_release.py validate                               # check release.toml (CI runs it)
+    scripts/weirdnet-release/run "plugin tags and platforms"            # minor bump (default): 1.3.8 -> 1.4.0
+    scripts/weirdnet-release/run --patch "fix the enroll check"         # 1.3.8 -> 1.3.9
+    scripts/weirdnet-release/run --major "2.0"                          # 1.3.8 -> 2.0.0
+    scripts/weirdnet-release/run --dry-run --patch "..."                # print the plan and diffs, change nothing
+    scripts/weirdnet-release/run --no-push "..."                        # commit and tag locally only
+    scripts/weirdnet-release/run validate                               # check release.toml (CI runs it)
 
 It needs a clean tree on `main` that is not behind `origin/main`, and refuses when `vX.Y.Z` already exists
 locally or on origin. It bumps every product version (the Rust product crates and their `Cargo.lock` entries,
@@ -120,7 +120,7 @@ release with the CHANGELOG section as notes (`--verify-tag`), or uploads to an e
     scripts/release-local.sh taur --dry-run     # every check; prints the taurctl command; uploads nothing
     scripts/release-local.sh taur               # upload, then verify what TAUR serves
 
-`python3 scripts/weirdnet_release.py taur X.Y.Z [--dry-run]` runs the same `scripts/publish_taur.py`
+`scripts/weirdnet-release/run taur X.Y.Z [--dry-run]` runs the same `scripts/publish_taur.py`
 (`[[taur.packages]]` in `release.toml`).
 
 After `publish`, `taur` runs `scripts/publish_taur.py` for the version in `server/Cargo.toml`. TAUR

@@ -15,10 +15,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
       - name: Scan repo for site-specific content
         run: python3 scripts/scan_repo.py
       - name: release.toml is valid for the vendored shared release script
-        run: python3 scripts/weirdnet_release.py validate
+        run: scripts/weirdnet-release/run validate
 
   rust:
     runs-on: ubuntu-latest

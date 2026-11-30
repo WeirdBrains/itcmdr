@@ -1,13 +1,13 @@
-# itcmdr release config for weirdnet-project-helpers (scripts/weirdnet_release.py).
-# Usage: python3 scripts/weirdnet_release.py [--patch|--major] "title of the release"
-helpers = "0.1.1"
+# itcmdr release config for weirdnet-project-helpers (scripts/weirdnet-release/run).
+# Usage: scripts/weirdnet-release/run [--patch|--major] "title of the release"
+helpers = "0.5.0"
 project = "itcmdr"
 require_message = true
 tag_message = "itcmdr {version}: {title}"
 next = [
   "build every asset from {tag}: docs/RELEASE-LOCAL.md (scripts/release-local.sh build/check/publish)",
-  "python3 scripts/weirdnet_release.py assets {version}   # every platform file is on the release",
-  "python3 scripts/weirdnet_release.py taur {version} --dry-run, then without --dry-run (scripts/publish_taur.py)",
+  "scripts/weirdnet-release/run assets {version}   # every platform file is on the release",
+  "scripts/weirdnet-release/run taur {version} --dry-run, then without --dry-run (scripts/publish_taur.py)",
 ]
 
 # Build outside the checkout: export CARGO_TARGET_DIR (for example a scratch disk) before releasing.
