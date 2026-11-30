@@ -1932,6 +1932,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "itcmdr-publish-taur"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "regex",
+ "serde_json",
+ "sha2",
+ "tar",
+ "tempfile",
+]
+
+[[package]]
 name = "itcmdr-sample-data-gen"
 version = "0.1.0"
 dependencies = [

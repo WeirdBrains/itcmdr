@@ -7,7 +7,7 @@ tag_message = "itcmdr {version}: {title}"
 next = [
   "build every asset from {tag}: docs/RELEASE-LOCAL.md (scripts/release-local.sh build/check/publish)",
   "scripts/weirdnet-release/run assets {version}   # every platform file is on the release",
-  "scripts/weirdnet-release/run taur {version} --dry-run, then without --dry-run (scripts/publish_taur.py)",
+  "scripts/weirdnet-release/run taur {version} --dry-run, then without --dry-run (tools/publish-taur)",
 ]
 
 # Build outside the checkout: export CARGO_TARGET_DIR (for example a scratch disk) before releasing.
@@ -80,7 +80,7 @@ org = "WeirdBrains"
 
 [[taur.packages]]               # project publisher: renders the recipe from SHA256SUMS, checks build stamps,
 name = "itcmdr-bin"             # .sig pairs, privacy scan and public visibility twice
-command = "python3 scripts/publish_taur.py {version}"
+command = "tools/publish-taur/run {version}"
 
 [[platforms]]
 os = "linux"

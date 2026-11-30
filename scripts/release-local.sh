@@ -8,7 +8,7 @@
 #   scripts/release-local.sh check           # SHA256SUMS + leak check of every artifact (unpacked) + package .sig pairing
 #   scripts/release-local.sh clean           # (v1.2.1) remove this repo's build caches and targets (also run after unix/android/ios-check)
 #   scripts/release-local.sh publish         # gh release create vX.Y.Z (tag must exist on origin; never moves it)
-#   scripts/release-local.sh taur [--dry-run] # itcmdr-bin recipe of the published release to TAUR (public repo only; scripts/publish_taur.py)
+#   scripts/release-local.sh taur [--dry-run] # itcmdr-bin recipe of the published release to TAUR (public repo only; tools/publish-taur)
 # Environment: ITCMDR_LEAK_PATTERNS=file with one extra fixed string per line (e.g. the VM hostname);
 # ITCMDR_KEEP_BUILD=1 skips the automatic clean (to chain build steps, then run `clean` last).
 # config/banned.local.txt is always used when present. NINJA_DIR is prepended to PATH for Linux builds.
@@ -129,6 +129,6 @@ publish)
 taur)
   # After publish: the itcmdr-bin PKGBUILD + .SRCINFO for the published vX.Y.Z to TAUR with taurctl. Refuses
   # unless the repo is confirmed PUBLIC (twice), the release assets match SHA256SUMS and the tag's stamps.
-  shift; python3 scripts/publish_taur.py "$@" "$ver" ;;
+  shift; tools/publish-taur/run "$@" "$ver" ;;
 *) sed -n '2,11p' "$0"; exit 2 ;;
 esac

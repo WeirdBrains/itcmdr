@@ -1,6 +1,6 @@
 # Maintainer: m3talsmith <m3talsmith@gmail.com>
 # Prebuilt itcmdr-cli and itcmdr-admin from a published GitHub release of the public repo
-# (the vX.Y.Z linux-x86_64 tarballs). scripts/publish_taur.py fills pkgver and the checksums
+# (the vX.Y.Z linux-x86_64 tarballs). tools/publish-taur fills pkgver and the checksums
 # from that release's SHA256SUMS and uploads PKGBUILD + .SRCINFO to TAUR. Nothing is rebuilt.
 pkgname=itcmdr-bin
 pkgver=0.0.0

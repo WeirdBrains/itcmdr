@@ -120,10 +120,10 @@ release with the CHANGELOG section as notes (`--verify-tag`), or uploads to an e
     scripts/release-local.sh taur --dry-run     # every check; prints the taurctl command; uploads nothing
     scripts/release-local.sh taur               # upload, then verify what TAUR serves
 
-`scripts/weirdnet-release/run taur X.Y.Z [--dry-run]` runs the same `scripts/publish_taur.py`
+`scripts/weirdnet-release/run taur X.Y.Z [--dry-run]` runs the same `tools/publish-taur/run`
 (`[[taur.packages]]` in `release.toml`).
 
-After `publish`, `taur` runs `scripts/publish_taur.py` for the version in `server/Cargo.toml`. TAUR
+After `publish`, `taur` runs `tools/publish-taur/run` (Rust, built on first use with cargo) for the version in `server/Cargo.toml`. TAUR
 (`https://pkg.taur.weirdbrains.com`) takes recipes, not built packages: it uploads only `itcmdr-bin/PKGBUILD`
 and `itcmdr-bin/.SRCINFO` (from `packaging/arch/itcmdr-bin/PKGBUILD` and `makepkg --printsrcinfo`), owned by
 the [WeirdBrains](https://weirdbrains.com) organization, with `taurctl pkg upload ARCHIVE --org WeirdBrains -y` and the signed-in taurctl
@@ -144,7 +144,7 @@ It refuses, and uploads nothing, unless:
 TAUR state: the same version with the same recipe is reported unchanged; the same version with another recipe,
 an older version than TAUR's, or another owner is refused (nothing is replaced). After the upload, `taurctl info`
 and the served PKGBUILD and .SRCINFO must match. `--out DIR` keeps the recipe archive (never overwritten).
-Tests: `python3 scripts/test_publish_taur.py` (stub gh, curl, taurctl and vercmp; a temp `TAURCTL_CONFIG_DIR`).
+Tests: `cargo test -p itcmdr-publish-taur` (stub gh, curl, taurctl and vercmp from `tools/publish-taur/tests/stub.sh`; a temp `TAURCTL_CONFIG_DIR`; skipped without makepkg).
 
 ## Admin app desktop builds (v0.22.0)
 
